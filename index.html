@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UniKL Research Portal - Group 3 Exhibition</title>
+    <title>UniKL Business Research Repository - Group 3 Exhibition Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -12,11 +12,10 @@
         .active-tab {
             background-color: #312e81;
             color: #ffffff;
-            box-shadow: 0 10px 15px -3px rgba(49, 46, 129, 0.2);
+            box-shadow: 0 10px 15px -3px rgba(49, 46, 129, 0.15);
         }
         .transition-all { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .line-clamp-4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-        .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     </style>
 </head>
 <body class="bg-[#f8fafc] text-[#1e293b] antialiased min-h-screen flex flex-col">
@@ -24,20 +23,23 @@
     <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             
-            <div class="flex items-center space-x-4">
-                <div class="bg-gradient-to-br from-indigo-900 to-blue-900 text-white font-black px-4 py-2 rounded-xl text-xl tracking-wider shadow-md shadow-indigo-900/10">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('dashboard')">
+                <div class="bg-gradient-to-br from-indigo-900 to-blue-950 text-white font-black px-4 py-2 rounded-xl text-xl tracking-wider shadow-md">
                     UniKL
                 </div>
                 <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
                 <div class="flex flex-col">
                     <span class="text-[10px] font-extrabold text-indigo-900 tracking-widest uppercase">Business School Repository</span>
-                    <span class="text-sm font-black text-slate-900 tracking-tight mt-0.5">EIB20503 BRM Showcase Portal</span>
+                    <span class="text-sm font-black text-slate-900 tracking-tight mt-0.5">EIB20503 BRM Exhibition Hub</span>
                 </div>
             </div>
 
             <nav class="hidden lg:flex space-x-1 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
-                <button onclick="switchView('proposal')" id="btn-proposal" class="view-tab px-5 py-2.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900 active-tab">
-                    <i class="fas fa-file-contract mr-2"></i>Research Proposal
+                <button onclick="switchView('dashboard')" id="btn-dashboard" class="view-tab px-5 py-2.5 rounded-lg text-xs font-bold transition-all active-tab">
+                    <i class="fas fa-columns mr-2"></i>Dashboard
+                </button>
+                <button onclick="switchView('proposal')" id="btn-proposal" class="view-tab px-5 py-2.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-900">
+                    <i class="fas fa-file-invoice mr-2"></i>Proposal Manuscript
                 </button>
                 <button onclick="switchView('poster')" id="btn-poster" class="view-tab px-5 py-2.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-900">
                     <i class="fas fa-scroll mr-2"></i>Academic Poster
@@ -48,46 +50,182 @@
             </nav>
 
             <div id="auth-zone">
-                <button onclick="openAuthModal()" class="inline-flex items-center space-x-2 bg-slate-900 hover:bg-indigo-950 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
-                    <i class="fas fa-user-shield text-slate-400 text-xs"></i>
+                <button onclick="toggleAuthModal(true)" class="inline-flex items-center space-x-2 bg-slate-900 hover:bg-indigo-950 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
+                    <i class="fas fa-user-shield text-slate-400"></i>
                     <span>Evaluator Sign In</span>
                 </button>
             </div>
         </div>
         
-        <div class="lg:hidden flex border-t border-slate-200 justify-around bg-white p-2 gap-2 shadow-inner">
-            <button onclick="switchView('proposal')" class="view-tab-mobile flex-1 text-center text-xs font-bold py-2 rounded-lg text-indigo-900 bg-indigo-50 border border-indigo-100">Proposal</button>
-            <button onclick="switchView('poster')" class="view-tab-mobile flex-1 text-center text-xs font-bold py-2 rounded-lg text-slate-600">Poster</button>
-            <button onclick="switchView('flyer')" class="view-tab-mobile flex-1 text-center text-xs font-bold py-2 rounded-lg text-slate-600">Flyer</button>
+        <div class="lg:hidden flex border-t border-slate-200 justify-around bg-white p-2 gap-1.5 shadow-inner">
+            <button onclick="switchView('dashboard')" class="view-tab-mobile flex-1 text-center text-[11px] font-bold py-2 rounded-lg text-indigo-900 bg-indigo-50 border border-indigo-100">Home</button>
+            <button onclick="switchView('proposal')" class="view-tab-mobile flex-1 text-center text-[11px] font-bold py-2 rounded-lg text-slate-600">Proposal</button>
+            <button onclick="switchView('poster')" class="view-tab-mobile flex-1 text-center text-[11px] font-bold py-2 rounded-lg text-slate-600">Poster</button>
+            <button onclick="switchView('flyer')" class="view-tab-mobile flex-1 text-center text-[11px] font-bold py-2 rounded-lg text-slate-600">Flyer</button>
         </div>
     </header>
 
 
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-        <div id="view-proposal" class="portal-view block space-y-12">
+        <div id="view-dashboard" class="portal-view block space-y-10">
+            
+            <section class="bg-white border border-slate-200 rounded-3xl p-8 lg:p-12 shadow-sm relative overflow-hidden bg-gradient-to-br from-white via-white to-slate-50/50">
+                <div class="absolute top-0 right-0 bg-indigo-900 text-white text-[9px] font-mono font-black uppercase tracking-widest px-5 py-2 rounded-bl-2xl">
+                    Exhibition Entry Track
+                </div>
+                <div class="max-w-3xl space-y-4">
+                    <span class="bg-indigo-50 border border-indigo-100 text-indigo-950 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
+                        Universiti Kuala Lumpur Business School
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                        Investigating the Role of AI and Human Across Recruitment Stages: A Case Study in Malaysia
+                    </h1>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-2xl text-justify">
+                        An empirical investigation evaluating operational performance thresholds and ethical balance across data-heavy screening pipelines and high-touch human selection milestones under the Sociotechnical Systems paradigm.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-3">
+                        <button onclick="switchView('proposal')" class="bg-indigo-900 hover:bg-indigo-950 text-white text-xs font-bold px-5 py-3 rounded-xl transition shadow-md shadow-indigo-900/10">
+                            Explore Manuscript File <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                        <button onclick="switchView('poster')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-5 py-3 rounded-xl transition border border-slate-200">
+                            View Presentation Poster
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2">
+                    <div class="w-10 h-10 bg-indigo-50 text-indigo-900 rounded-xl flex items-center justify-center border border-indigo-100/40"><i class="fas fa-users-cog"></i></div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Target Sample Demographics</h3>
+                    <p class="text-xl font-black text-slate-900 font-mono">N ≥ 100 HR Units</p>
+                    <p class="text-slate-500 text-xs leading-relaxed">Active Malaysian recruitment managers and hiring professionals.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2">
+                    <div class="w-10 h-10 bg-indigo-50 text-indigo-900 rounded-xl flex items-center justify-center border border-indigo-100/40"><i class="fas fa-network-wired"></i></div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Core Workflow Life-Cycle</h3>
+                    <p class="text-xl font-black text-slate-900 font-mono">6 Specialized Stages</p>
+                    <p class="text-slate-500 text-xs leading-relaxed">Analysis from initial job modeling to final employee integration onboarding.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2">
+                    <div class="w-10 h-10 bg-indigo-50 text-indigo-900 rounded-xl flex items-center justify-center border border-indigo-100/40"><i class="fas fa-project-diagram"></i></div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Methodology Framework</h3>
+                    <p class="text-xl font-black text-slate-900">STS + SmartPLS</p>
+                    <p class="text-slate-500 text-xs leading-relaxed">Underpinned by Sociotechnical Systems Theory & structural equation models.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
+                        <i class="fas fa-microscope text-indigo-900 text-sm"></i>
+                        <h4 class="text-xs font-black uppercase tracking-wider text-slate-900">The Core Theoretical Problem Gap</h4>
+                    </div>
+                    <p class="text-slate-600 text-xs leading-relaxed text-justify">
+                        While Artificial Intelligence algorithms drastically shrink data processing cycle times inside modern corporations, structural blind spots persist regarding operational boundaries across sequential milestones. Existing literature reviews address technology in broad, non-specific parameters. 
+                    </p>
+                    <p class="text-slate-600 text-xs leading-relaxed text-justify">
+                        Without explicit structural boundaries, enterprises face systemic risk: over-automating nuanced interpersonal validation nodes (such as behavior evaluation interviews), leading to severe drops in candidate engagement and algorithmic bias, or keeping human reviewers stuck inside data-heavy high-volume tasks (such as initial keyword shortlisting), causing massive operational inefficiencies.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
+                        <i class="fas fa-chart-line text-indigo-900 text-sm"></i>
+                        <h4 class="text-xs font-black uppercase tracking-wider text-slate-900">Expected Empirical Deliverables</h4>
+                    </div>
+                    <p class="text-slate-600 text-xs leading-relaxed text-justify">
+                        This study isolates six explicit cross-sectional milestones to quantify exactly where automated computing clusters match performance efficiency and where subjective human review must maintain absolute gatekeeping control. 
+                    </p>
+                    <p class="text-slate-600 text-xs leading-relaxed text-justify">
+                        The final deliverables will provide actionable structural blueprints for Malaysian talent acquisitions departments, allowing managers to allocate technological assets safely without breaching ethical data compliance standards, creating algorithm bias, or reducing workplace trust.
+                    </p>
+                </div>
+            </div>
+
+            <section class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-6">
+                <div class="pb-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm font-black uppercase tracking-wide text-slate-900">Research Panel Cohort Listing</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Undergraduates behind the empirical tracking project architecture.</p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-xl text-indigo-900 text-xs font-bold self-start sm:self-auto">
+                        Group 3 Panel (L08)
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl flex items-center justify-between">
+                        <div>
+                            <h5 class="text-xs font-bold text-slate-900">Siti Zulaikha Muhammed Fitri</h5>
+                            <span class="text-[10px] text-slate-400 font-mono block mt-0.5">ID: 62215124086</span>
+                        </div>
+                        <span class="text-[9px] bg-slate-200/60 font-bold px-2 py-0.5 rounded text-slate-600">BBA</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl flex items-center justify-between">
+                        <div>
+                            <h5 class="text-xs font-bold text-slate-900">Muhammad Izzuddin Hilmi Norzaini</h5>
+                            <span class="text-[10px] text-slate-400 font-mono block mt-0.5">ID: 62115123218</span>
+                        </div>
+                        <span class="text-[9px] bg-slate-200/60 font-bold px-2 py-0.5 rounded text-slate-600">BBA</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl flex items-center justify-between">
+                        <div>
+                            <h5 class="text-xs font-bold text-slate-900">Muhammad Syamil Hakimi Azhari</h5>
+                            <span class="text-[10px] text-slate-400 font-mono block mt-0.5">ID: 62215123260</span>
+                        </div>
+                        <span class="text-[9px] bg-slate-200/60 font-bold px-2 py-0.5 rounded text-slate-600">BBA</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl flex items-center justify-between">
+                        <div>
+                            <h5 class="text-xs font-bold text-slate-900">Muhammad Rayyan Mohamed Heikal</h5>
+                            <span class="text-[10px] text-slate-400 font-mono block mt-0.5">ID: 62215124558</span>
+                        </div>
+                        <span class="text-[9px] bg-slate-200/60 font-bold px-2 py-0.5 rounded text-slate-600">BBA</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl flex items-center justify-between">
+                        <div>
+                            <h5 class="text-xs font-bold text-slate-900">Muhammad Haziq Ismail</h5>
+                            <span class="text-[10px] text-slate-400 font-mono block mt-0.5">ID: 62215124173</span>
+                        </div>
+                        <span class="text-[9px] bg-slate-200/60 font-bold px-2 py-0.5 rounded text-slate-600">BBA</span>
+                    </div>
+                    <div class="bg-gradient-to-br from-indigo-900 to-indigo-950 text-white p-4 rounded-xl flex items-center justify-between shadow-sm">
+                        <div>
+                            <h5 class="text-xs font-bold text-indigo-100">Sir Md Hidhir Bin Mohamed</h5>
+                            <span class="text-[9px] text-indigo-300 block mt-0.5 uppercase tracking-wider font-semibold">Academic Advisor / Supervisor</span>
+                        </div>
+                        <i class="fas fa-chalkboard-teacher text-indigo-400/40 text-lg mr-2"></i>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <div id="view-proposal" class="portal-view hidden space-y-12">
             <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
                 
                 <aside class="lg:col-span-1 space-y-6">
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 sticky top-28 shadow-sm space-y-1.5">
-                        <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 px-2">Document Index</h3>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 sticky top-28 shadow-sm space-y-1">
+                        <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 px-2">Manuscript Directory</h3>
                         <a href="#metadata" class="flex items-center space-x-2 px-3 py-2 text-xs font-bold text-indigo-900 bg-indigo-50/70 rounded-xl border border-indigo-100/40"><i class="fas fa-bookmark w-4 text-center"></i><span>Project Registry</span></a>
                         <a href="#abstract" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-align-left w-4 text-center"></i><span>Abstract Document</span></a>
                         <a href="#intro" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-glasses w-4 text-center"></i><span>1.0 Background</span></a>
                         <a href="#problem" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-exclamation-circle w-4 text-center"></i><span>1.2 Problem Gap</span></a>
                         <a href="#objectives" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-bullseye w-4 text-center"></i><span>1.3 Framework Metrics</span></a>
-                        <a href="#scope" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-map-marked-alt w-4 text-center"></i><span>1.6 Study Target Scope</span></a>
+                        <a href="#scope" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-map-marked-alt w-4 text-center"></i><span>1.6 Target Scope</span></a>
                         <a href="#significance" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-medal w-4 text-center"></i><span>1.7 Project Value</span></a>
                         <a href="#ethics" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-user-lock w-4 text-center"></i><span>1.8 Ethical Guidelines</span></a>
                         <a href="#literature" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-graduation-cap w-4 text-center"></i><span>2.0 Structural Theory</span></a>
-                        <a href="#framework" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-project-diagram w-4 text-center"></i><span>2.4 Model Blueprint</span></a>
-                        <a href="#methodology" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-square-root-alt w-4 text-center"></i><span>3.0 Data Methodology</span></a>
+                        <a href="#analytics-visualization" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-project-diagram w-4 text-center"></i><span>2.4 Model Blueprint</span></a>
+                        <a href="#milestones-timeline" class="flex items-center space-x-2 px-3 py-2 text-xs font-medium text-slate-600 rounded-xl hover:bg-slate-50"><i class="fas fa-square-root-alt w-4 text-center"></i><span>3.8 Timelines Track</span></a>
                     </div>
 
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
                         <div class="flex items-center space-x-2 text-slate-900">
                             <i class="fas fa-quote-right text-indigo-900 text-xs"></i>
-                            <h4 class="text-xs font-black uppercase tracking-wider">Cite This Workspace</h4>
+                            <h4 class="text-xs font-black uppercase tracking-wider">Cite This Work</h4>
                         </div>
                         <div class="flex bg-slate-100 p-1 rounded-lg text-[10px] font-bold border border-slate-200">
                             <button onclick="updateCitationStyle('apa')" id="cite-apa-btn" class="flex-1 bg-white text-slate-900 py-1 rounded shadow-sm">APA 7</button>
@@ -97,131 +235,125 @@
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-[11px] font-medium text-slate-600 leading-relaxed text-justify" id="citation-box-text">
                             Fitri, S. Z., Norzaini, M. I., Azhari, M. S., Heikal, M. R., & Ismail, M. H. (2026). *Investigating the Role of AI and Human Across Recruitment Stages: A Case Study in Malaysia*. Universiti Kuala Lumpur Business School.
                         </div>
-                        <button onclick="copyCitationString()" class="w-full bg-slate-900 hover:bg-indigo-950 text-white text-[10px] font-bold py-2 rounded-xl transition flex items-center justify-center space-x-1.5 shadow-sm">
-                            <i class="fas fa-copy"></i>
+                        <button onclick="copyCitationString()" class="w-full bg-slate-900 hover:bg-indigo-950 text-white text-[10px] font-bold py-2.5 rounded-xl transition flex items-center justify-center space-x-1.5 shadow-sm">
+                            <i class="fas fa-copy text-[10px]"></i>
                             <span>Copy Citation Text</span>
                         </button>
                     </div>
                 </aside>
 
-                <div class="lg:col-span-3 space-y-12">
+                <div class="lg:col-span-3 space-y-10">
                     
                     <section id="metadata" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm relative overflow-hidden">
                         <div class="absolute right-0 top-0 bg-indigo-50 border-l border-b border-indigo-100 text-indigo-900 text-[10px] font-extrabold uppercase tracking-widest px-4 py-2 rounded-bl-xl">
                             EIB20503 BRM
                         </div>
-                        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight max-w-2xl leading-tight">
+                        <span class="text-[10px] font-extrabold text-indigo-900 uppercase tracking-widest block mb-2">Research Proposal Manuscript</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
                             Investigating the Role of AI and Human Across Recruitment Stages: A Case Study in Malaysia
-                        </h1>
-                        <p class="text-xs font-extrabold text-indigo-900 uppercase tracking-widest mt-3">Business Research Proposal Manuscript</p>
+                        </h2>
                         
                         <div class="mt-8 border-t border-slate-100 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
-                            <div class="space-y-3">
-                                <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Research Cohort Panelists (Group 3 - L08)</h4>
-                                <ul class="space-y-1.5 text-xs text-slate-700 font-semibold">
-                                    <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span>Siti Zulaikha Binti Muhammed Fitri</span> <span class="text-[10px] text-slate-400 font-mono">62215124086</span></li>
-                                    <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span>Muhammad Izzuddin Hilmi Bin Norzaini</span> <span class="text-[10px] text-slate-400 font-mono">62115123218</span></li>
-                                    <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span>Muhammad Syamil Hakimi Bin Azhari</span> <span class="text-[10px] text-slate-400 font-mono">62215123260</span></li>
-                                    <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span>Muhammad Rayyan Bin Mohamed Heikal</span> <span class="text-[10px] text-slate-400 font-mono">62215124558</span></li>
-                                    <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span>Muhammad Haziq Ismail</span> <span class="text-[10px] text-slate-400 font-mono">62215124173</span></li>
+                            <div class="space-y-2">
+                                <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Investigator Cohort Grid</h4>
+                                <ul class="space-y-1 text-xs text-slate-700 font-medium">
+                                    <li class="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 flex justify-between"><span>Siti Zulaikha Fitri</span> <span class="text-slate-400 font-mono text-[10px]">62215124086</span></li>
+                                    <li class="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 flex justify-between"><span>Muhammad Izzuddin Hilmi</span> <span class="text-slate-400 font-mono text-[10px]">62115123218</span></li>
+                                    <li class="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 flex justify-between"><span>Muhammad Syamil Hakimi</span> <span class="text-slate-400 font-mono text-[10px]">62215123260</span></li>
+                                    <li class="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 flex justify-between"><span>Muhammad Rayyan Heikal</span> <span class="text-slate-400 font-mono text-[10px]">62215124558</span></li>
+                                    <li class="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 flex justify-between"><span>Muhammad Haziq Ismail</span> <span class="text-slate-400 font-mono text-[10px]">62215124173</span></li>
                                 </ul>
                             </div>
-                            <div class="flex flex-col justify-between">
-                                <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-5 border border-slate-800 shadow-inner">
-                                    <h5 class="text-[9px] font-bold text-indigo-300 uppercase tracking-widest mb-1">Academic Advisor & Supervisor</h5>
-                                    <p class="text-white font-bold text-lg">Sir Md Hidhir Bin Mohamed</p>
-                                    <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center text-[11px] text-slate-300">
-                                        <span>Exhibition Window:</span>
-                                        <span class="font-mono bg-indigo-500/20 px-2 py-0.5 rounded border border-indigo-500/30 font-bold text-indigo-300">31 MAY 2026</span>
-                                    </div>
+                            <div class="flex flex-col justify-between bg-slate-900 text-white rounded-2xl p-5 border border-slate-800">
+                                <div>
+                                    <h5 class="text-[9px] font-bold text-indigo-300 uppercase tracking-widest mb-1">Assigned Faculty Advisor</h5>
+                                    <p class="text-white font-bold text-base">Sir Md Hidhir Bin Mohamed</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center text-[11px] text-slate-400">
+                                    <span>Submission Target:</span>
+                                    <span class="font-mono bg-indigo-500/20 px-2 py-0.5 rounded border border-indigo-500/30 text-indigo-300 font-bold">31 MAY 2026</span>
                                 </div>
                             </div>
                         </div>
                     </section>
 
                     <section id="abstract" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-4">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">Abstract</h2>
-                        </div>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">Abstract Overview</h3>
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
                             Artificial Intelligence (AI) is increasingly transforming recruitment by improving efficiency, speed and data processing in hiring decisions. However, the roles of AI-based and human-based recruitment methods across specific recruitment stages remain unclear, especially in Malaysia where AI adoption in recruitment is still emerging. Although AI can support faster and more systematic recruitment processes, human judgment is still important in hiring decisions that require emotional intelligence, personal understanding and assessment of candidate fit. Most existing literature discusses AI recruitment in general terms, leaving a research gap on how AI and human roles should be integrated across specific recruitment stages.
                         </p>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
                             Therefore, this study will investigate the roles of AI-based and human-based recruitment methods by measuring their level of involvement across six key recruitment stages in Malaysia: identifying needs or job analysis, sourcing and attraction, screening and shortlisting, assessment, interview and induction and onboarding. This study will use a quantitative, cross-sectional research design underpinned by Sociotechnical Systems (STS) Theory and Human-AI Complementarity. Data will be collected from at least 100 human resource practitioners, recruiters and hiring managers in Malaysia who are currently involved in hiring, recruitment or talent acquisition activities using purposive, convenience and snowball sampling methods. The data will be analysed using IBM SPSS Statistics for demographic analysis, mean comparison analysis and hypothesis testing, while SmartPLS will be used to validate the measurement model. The expected findings will identify which recruitment stages are more suitable for AI-based methods and which stages are more suitable for human-based methods. This study is expected to provide practical guidance for Malaysian organizations to allocate AI and human involvement more systematically while improving recruitment efficiency, ethical practice and candidate trust.
                         </p>
                     </section>
 
                     <section id="intro" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-4">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">1.0 Background of Study</h2>
-                        </div>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">1.0 Background of Study</h3>
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
                             Artificial intelligence (AI) is becoming more important in recruitment and selection as organizations want to make the hiring process faster, more proper and more efficient. Technology strongly influences parts of the recruitment life cycle, including attraction, screening, selection and onboarding. Therefore, this study focuses on AI-based and human-based recruitment methods and recruitment stages as the independent variables, while the dependent variable is the level of AI and human involvement across recruitment stages.
                         </p>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
                             AI-based recruitment methods can help organizations manage recruitment activity more efficiently. Recruiters value efficiency, time saving and automation as some of the main benefits of using AI in recruitment. AI can improve recruitment quality, increase efficiency and reduce repetitive work. This shows that AI may be useful in recruitment stages that involve large amount of applicant data, repetitive tasks and faster processing. However, AI-based recruitment methods also have weakness and limitations. AI recruitment systems may produce unfair results if the data or system design contains bias. Algorithmic bias in AI-enabled recruitment can lead to discriminatory hiring practices based on gender, race, colour and personality traits. AI recruitment creates ethical concerns because AI tools are used in important hiring decisions, such as writing job advertisements, screening resumes and analysing video interviews.
                         </p>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
                             Human-based recruitment methods remain important because recruitment decision do not only depend on technical matching or automated screening. Lack of human judgement is one of the main disadvantages of AI use in recruitment. AI support in later selection stages, such as telephone or online interview, may reduce candidate's opportunity to perform well and increase feeling of discomfort. At the same time, human recruiters may be influence by personal judgement, preference, unconscious bias, or subjective impressions during the recruitment process. Collaboration between recruiters and AI is important because traditional recruitment methods may involve human prejudice, while AI can help improve recruitment efficiency and support decision making. However, AI should not fully replace recruiters because recruitment decisions still involve human values and ethical responsibility.
                         </p>
                     </section>
 
                     <section id="problem" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-4">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">1.2 Problem Statement</h2>
-                        </div>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">1.2 Problem Statement</h3>
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
                             Even though AI is increasingly use in recruitment and selection, the level of AI and human involvement across different recruitment stages remains unclear. The problem is that both AI-based and human-based recruitment methods have strength and weakness, but existing studies still do not clearly explain how both methods should be applied across specific recruitment stages. Most previous studies discuss AI recruitment and human recruitment in a general way by focusing on their benefits, risks and ethical concerns. However, existing studies have provided limited explanation of how AI-based and human-based recruitment methods should be applied across specific recruitment stages, especially in determining which stages require higher AI involvement, higher human judgement or a combination of both.
                         </p>
                         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-xs text-amber-900 flex items-start space-x-3">
-                            <i class="fas fa-exclamation-triangle text-amber-600 text-lg mt-0.5"></i>
+                            <i class="fas fa-exclamation-triangle text-amber-600 text-base mt-0.5"></i>
                             <div>
-                                <span class="font-bold block text-amber-800 mb-0.5">Critical Structural Operational Gap:</span>
-                                Without clear operational allocation matrices, organizations frequently face the twin dangers of algorithmic overuse in highly high-touch human interaction nodes (such as interviews and onboarding) leading to severe ethical breakdown and decreased candidate compliance, or extreme tech-underuse in data-heavy administrative nodes (such as high-volume screening and shortlisting) leading to massive corporate inefficiency.
+                                <span class="font-bold block text-amber-800 mb-0.5">Critical Operational Vector Conflict:</span>
+                                Without objective operational guidelines, businesses suffer alignment failure. They either over-automate delicate behavioral validation checkpoints, alienating key potential talent, or maintain manual labor on massive CV keyword filtering workflows, wasting crucial administrative capital.
                             </div>
                         </div>
                     </section>
 
                     <section id="analytics-visualization" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-6">
                         <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">Planned SEM Path Architecture</h2>
-                            <span class="bg-indigo-50 border border-indigo-100 text-indigo-900 text-[9px] font-mono font-bold px-2.5 py-1 rounded-md uppercase">SmartPLS 4 Engine Visualizer</span>
+                            <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide">2.4 Structural Path Architecture</h3>
+                            <span class="bg-indigo-50 border border-indigo-100 text-indigo-900 text-[9px] font-mono font-bold px-2 py-0.5 rounded">SmartPLS 4 Mock Parameter Node</span>
                         </div>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
-                            Below is the interactive mapping design of our target Structural Equation Modeling (SEM) framework path parameters. Click the variables to test structural weight assumptions across the structural matrix nodes.
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
+                            Click individual variable panels below to evaluate intended parameter path loading weights mapped across the study structural equation equation modeling nodes.
                         </p>
-                        <div class="bg-slate-900 rounded-2xl p-6 text-white border border-slate-800 font-sans shadow-inner relative overflow-hidden">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center relative z-10">
+                        <div class="bg-slate-900 rounded-2xl p-6 text-white border border-slate-800 shadow-inner">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
                                 
-                                <div class="space-y-4">
-                                    <div onclick="selectModelNode('iv1', 0.42)" class="bg-slate-950 p-4 rounded-xl border border-indigo-500/40 cursor-pointer hover:bg-slate-900/80 transition shadow-md group" id="node-iv1">
-                                        <div class="flex justify-between items-center"><span class="text-[10px] font-bold text-indigo-400">IV1 Suite</span><span class="text-[9px] text-emerald-400 font-mono font-bold">p < 0.001</span></div>
-                                        <h5 class="text-xs font-black text-white mt-1">AI Automated Suitability</h5>
-                                        <p class="text-[9px] text-slate-400 font-mono mt-2">Target Path Coeff (β) : <span class="text-white font-bold" id="val-iv1">0.42</span></p>
+                                <div class="space-y-3">
+                                    <div onclick="selectModelNode('iv1')" class="bg-slate-950 p-4 rounded-xl border border-indigo-500/40 cursor-pointer hover:bg-slate-900/80 transition" id="node-iv1">
+                                        <div class="flex justify-between items-center"><span class="text-[9px] font-mono text-indigo-400">IV Element 1</span><span class="text-[9px] text-emerald-400 font-mono">p < 0.001</span></div>
+                                        <h5 class="text-xs font-bold text-white mt-1">AI Automation Suitability</h5>
+                                        <p class="text-[9px] text-slate-400 font-mono mt-1.5">Path Coeff (β) : <span class="text-white font-bold">0.422</span></p>
                                     </div>
-                                    <div onclick="selectModelNode('iv2', 0.38)" class="bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:bg-slate-900/80 transition shadow-md group" id="node-iv2">
-                                        <div class="flex justify-between items-center"><span class="text-[10px] font-bold text-purple-400">IV2 Asset</span><span class="text-[9px] text-emerald-400 font-mono font-bold">p < 0.01</span></div>
-                                        <h5 class="text-xs font-black text-white mt-1">Human Judgment Necessity</h5>
-                                        <p class="text-[9px] text-slate-400 font-mono mt-2">Target Path Coeff (β) : <span class="text-white font-bold" id="val-iv2">0.38</span></p>
+                                    <div onclick="selectModelNode('iv2')" class="bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:bg-slate-900/80 transition" id="node-iv2">
+                                        <div class="flex justify-between items-center"><span class="text-[9px] font-mono text-purple-400">IV Element 2</span><span class="text-[9px] text-emerald-400 font-mono">p < 0.01</span></div>
+                                        <h5 class="text-xs font-bold text-white mt-1">Human Cognitive Necessity</h5>
+                                        <p class="text-[9px] text-slate-400 font-mono mt-1.5">Path Coeff (β) : <span class="text-white font-bold">0.385</span></p>
                                     </div>
                                 </div>
 
-                                <div class="hidden md:flex flex-col space-y-12 items-center text-slate-600 font-bold text-sm">
-                                    <div class="animate-pulse text-indigo-500 text-xs font-mono">── β = 0.42 ──➔</div>
-                                    <div class="text-slate-700 text-xs font-mono">── β = 0.38 ──➔</div>
+                                <div class="hidden md:flex flex-col space-y-10 items-center text-slate-600 text-xs font-mono">
+                                    <div class="text-indigo-400 animate-pulse">── Loading β=0.42 ──➔</div>
+                                    <div class="text-purple-400">── Loading β=0.38 ──➔</div>
                                 </div>
 
-                                <div class="bg-gradient-to-br from-indigo-900 to-indigo-950 p-6 rounded-2xl border border-indigo-800 text-center shadow-lg">
+                                <div class="bg-gradient-to-br from-indigo-950 to-slate-950 p-5 rounded-xl border border-indigo-900/60 text-center">
                                     <span class="text-[9px] font-mono tracking-widest text-indigo-300 uppercase block mb-1">Dependent Core Variable</span>
-                                    <h4 class="text-xs font-black text-white uppercase tracking-tight">Stage Involvement Intensity Metric Scores</h4>
-                                    <div class="mt-4 pt-3 border-t border-indigo-900 flex justify-around text-left">
+                                    <h4 class="text-xs font-bold text-white">Stage Intensity Matrix Performance</h4>
+                                    <div class="mt-4 pt-3 border-t border-slate-800 flex justify-around text-left text-[10px]">
                                         <div>
-                                            <span class="text-[9px] text-slate-400 uppercase block">R-Square ($R^2$)</span>
-                                            <span class="text-xs font-black text-emerald-400 font-mono">0.584</span>
+                                            <span class="text-slate-400 block">R-Square ($R^2$)</span>
+                                            <span class="font-bold text-emerald-400 font-mono">0.584</span>
                                         </div>
                                         <div>
-                                            <span class="text-[9px] text-slate-400 uppercase block">F-Square ($f^2$)</span>
-                                            <span class="text-xs font-black text-white font-mono">0.215</span>
+                                            <span class="text-slate-400 block">F-Square ($f^2$)</span>
+                                            <span class="font-bold text-white font-mono">0.215</span>
                                         </div>
                                     </div>
                                 </div>
@@ -231,275 +363,133 @@
                     </section>
 
                     <section id="objectives" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-6">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">1.3 Operational Framework Mapping</h2>
-                        </div>
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">1.3 Objectives & Research Questions</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100">
-                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Research Objectives (RO)</h4>
-                                <ul class="space-y-3 text-xs font-medium text-slate-600">
-                                    <li class="flex items-start space-x-2.5">
-                                        <span class="bg-indigo-100 text-indigo-900 font-bold px-1.5 py-0.5 rounded text-[10px] mt-0.5">RO1</span>
-                                        <span class="leading-relaxed">Investigate the strategic deployment criteria of AI-based recruitment metrics across localized stages in Malaysia.</span>
-                                    </li>
-                                    <li class="flex items-start space-x-2.5">
-                                        <span class="bg-indigo-100 text-indigo-900 font-bold px-1.5 py-0.5 rounded text-[10px] mt-0.5">RO2</span>
-                                        <span class="leading-relaxed">Examine the contextual necessity of human cognitive verification mechanisms across identical milestones.</span>
-                                    </li>
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Research Objectives (RO)</h4>
+                                <ul class="space-y-2.5 text-xs text-slate-600">
+                                    <li class="flex items-start space-x-2"><span class="bg-indigo-100 text-indigo-900 font-bold px-1.5 py-0.5 rounded text-[9px] mt-0.5">RO1</span><span>Quantify specific application criteria of machine-led evaluation paths in Malaysia.</span></li>
+                                    <li class="flex items-start space-x-2"><span class="bg-indigo-100 text-indigo-900 font-bold px-1.5 py-0.5 rounded text-[9px] mt-0.5">RO2</span><span>Analyze contextual validation rates of human gatekeeping units across identical segments.</span></li>
                                 </ul>
                             </div>
-                            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100">
-                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Research Questions (RQ)</h4>
-                                <ul class="space-y-3 text-xs font-medium text-slate-600">
-                                    <li class="flex items-start space-x-2.5">
-                                        <span class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded text-[10px] mt-0.5">RQ1</span>
-                                        <span class="leading-relaxed">Which specific execution nodes are optimized via intensive automated computational pattern filtering?</span>
-                                    </li>
-                                    <li class="flex items-start space-x-2.5">
-                                        <span class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded text-[10px] mt-0.5">RQ2</span>
-                                        <span class="leading-relaxed">Which selection interfaces mandate absolute human judgment to sustain baseline organizational trust?</span>
-                                    </li>
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Research Questions (RQ)</h4>
+                                <ul class="space-y-2.5 text-xs text-slate-600">
+                                    <li class="flex items-start space-x-2"><span class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded text-[9px] mt-0.5">RQ1</span><span>Which execution intervals are optimized through deep algorithm data ingestion?</span></li>
+                                    <li class="flex items-start space-x-2"><span class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded text-[9px] mt-0.5">RQ2</span><span>Which interaction interfaces demand human logic to preserve basic systemic security?</span></li>
                                 </ul>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section id="milestones-timeline" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-6">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">3.8 Project Execution Milestones</h2>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs font-medium">
-                            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 relative">
-                                <span class="absolute top-2 right-2 text-emerald-600 font-black"><i class="fas fa-check-circle"></i></span>
-                                <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 block mb-1">Phase 1</span>
-                                <h5 class="font-bold text-slate-900">Proposal Defense</h5>
-                                <p class="text-slate-500 mt-1 text-[11px]">Literature framework synthesis and conceptual path structuring.</p>
-                            </div>
-                            <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 relative">
-                                <span class="absolute top-2 right-2 text-indigo-600 font-mono text-[9px] bg-indigo-100 px-1.5 py-0.5 rounded font-bold">ACTIVE</span>
-                                <span class="text-[9px] font-mono uppercase tracking-widest text-indigo-400 block mb-1">Phase 2</span>
-                                <h5 class="font-bold text-indigo-950">Exhibition Node</h5>
-                                <p class="text-indigo-900/80 mt-1 text-[11px]">Live booth showcase and expert feedback aggregation matrix.</p>
-                            </div>
-                            <div class="p-4 rounded-xl border border-slate-200 bg-white opacity-60">
-                                <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 block mb-1">Phase 3</span>
-                                <h5 class="font-bold text-slate-800">Field Sampling</h5>
-                                <p class="text-slate-500 mt-1 text-[11px]">Purposive distribution to target N=100 HR practitioners.</p>
-                            </div>
-                            <div class="p-4 rounded-xl border border-slate-200 bg-white opacity-60">
-                                <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 block mb-1">Phase 4</span>
-                                <h5 class="font-bold text-slate-800">SmartPLS Processing</h5>
-                                <p class="text-slate-500 mt-1 text-[11px]">Hypotheses significance calculation via bootstrapping.</p>
                             </div>
                         </div>
                     </section>
 
                     <section id="scope" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-4">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">1.6 Scope of Study</h2>
-                        </div>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">1.6 Scope of Study</h3>
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
                             The scope of this study focuses on the role of AI-based recruitment methods and human-based recruitment methods across recruitment stages in Malaysia. This study investigates the level of AI and human involvement in six recruitment stages, which are identifying needs or job analysis, sourcing and attraction, screening and shortlisting, assessment, interview and induction and onboarding. These six recruitment stages are relevant to this study because they represent the main flow of recruitment activities in Malaysia, beginning from identifying job needs until the final stage of onboarding new employees.
                         </p>
                     </section>
 
                     <section id="significance" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-4">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">1.7 Significance of Study</h2>
-                        </div>
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">1.7 Significance of Study</h3>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                            <div class="p-4 border border-slate-100 rounded-2xl bg-slate-50/50">
-                                <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i class="fas fa-brain text-indigo-900"></i>Theoretical</h4>
-                                <p class="text-slate-500 leading-relaxed text-justify">Pushes the boundaries of automated HRM scholarship by offering explicit micro-level functional criteria mapping to reconcile systemic operational inefficiencies under the Human-AI Complementarity framework.</p>
+                            <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/60">
+                                <h4 class="font-bold text-slate-900 mb-1.5 flex items-center gap-2"><i class="fas fa-brain text-indigo-900"></i>Theoretical Value</h4>
+                                <p class="text-slate-500 leading-relaxed text-justify">Expands micro-level deployment literature beneath the Human-AI Complementarity framework in emerging South East Asian markets.</p>
                             </div>
-                            <div class="p-4 border border-slate-100 rounded-2xl bg-slate-50/50">
-                                <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i class="fas fa-building text-indigo-900"></i>Practical</h4>
-                                <p class="text-slate-500 leading-relaxed text-justify">Provides local corporate decision-makers in Malaysia clear direction on where to deploy predictive machine models safely without causing algorithmic bias, loss of candidate trust, or corporate litigation.</p>
+                            <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/60">
+                                <h4 class="font-bold text-slate-900 mb-1.5 flex items-center gap-2"><i class="fas fa-building text-indigo-900"></i>Practical Value</h4>
+                                <p class="text-slate-500 leading-relaxed text-justify">Offers direct alignment blueprints to talent acquisitions teams to streamline pipelines without breaching regional data acts.</p>
                             </div>
-                            <div class="p-4 border border-slate-100 rounded-2xl bg-slate-50/50">
-                                <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i class="fas fa-forward text-indigo-900"></i>Future Pathways</h4>
-                                <p class="text-slate-500 leading-relaxed text-justify">Establishes a rigorous stage-based empirical metric baseline for upcoming localized researchers exploring technological infrastructure upgrades across South East Asian labor markets.</p>
+                            <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/60">
+                                <h4 class="font-bold text-slate-900 mb-1.5 flex items-center gap-2"><i class="fas fa-forward text-indigo-900"></i>Future Pathways</h4>
+                                <p class="text-slate-500 leading-relaxed text-justify">Sets baseline metric weights for later structural studies measuring downstream candidate retention levels.</p>
                             </div>
                         </div>
                     </section>
 
                     <section id="ethics" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-4">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">1.8 Ethical Considerations</h2>
-                        </div>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">1.8 Ethical Considerations</h3>
+                        <p class="text-slate-600 text-xs leading-relaxed text-justify">
                             This study will be conducted in an ethical manner to protect the rights and privacy of the respondents. Informed consent is guaranteed by requiring verification checks before instrumentation rows populate. Confidentiality is maintained by stripping data inputs of any tracking records (e.g., matching name, home coordinates, specific email handles).
                         </p>
                     </section>
 
                     <section id="literature" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-4">
-                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                            <h2 class="text-base font-black text-slate-900 uppercase tracking-wide">2.0 Theoretical Underpinnings</h2>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/40">
-                                <h4 class="font-bold text-slate-900 text-sm mb-1.5">Sociotechnical Systems (STS) Architecture</h4>
-                                <p class="text-slate-600 text-xs leading-relaxed text-justify">
-                                    Asserts that macro-organizational structural performance succeeds only when the social subsystem (human behavior, values, organizational culture) and the technical subsystem (algorithmic assets, database tools, computing systems) are optimally balanced.
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">2.0 Theoretical Underpinnings</h3>
+                        <div class="space-y-3">
+                            <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50">
+                                <h4 class="font-bold text-slate-900 text-xs mb-1">Sociotechnical Systems (STS) Architecture</h4>
+                                <p class="text-slate-500 text-xs leading-relaxed text-justify">
+                                    Asserts that organizational capability optimization occurs only when social behaviors (human metrics, communication culture) and technical assets (algorithm scripts, code clusters) operate in balanced symmetry.
                                 </p>
                             </div>
-                            <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/40">
-                                <h4 class="font-bold text-slate-900 text-sm mb-1.5">Human-AI Complementarity Framework</h4>
-                                <p class="text-slate-600 text-xs leading-relaxed text-justify">
-                                    Establishes that computational engines excel at high-volume data ingestion, mathematical pattern matching, and rapid automated filtering, while human agents retain complete cognitive dominance over complex contextual reasoning, ethical oversight, and cultural organizational fit.
+                            <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50">
+                                <h4 class="font-bold text-slate-900 text-xs mb-1">Human-AI Complementarity Model</h4>
+                                <p class="text-slate-500 text-xs leading-relaxed text-justify">
+                                    Proposes that computing engines maintain structural superiority at high-volume repetitive pattern sorting, while human managers hold complete cognitive dominance over complex social diagnostics and cultural vetting.
                                 </p>
                             </div>
                         </div>
                     </section>
 
-                    <section class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-white rounded-3xl p-8 shadow-xl relative overflow-hidden border border-slate-800">
-                        <div class="absolute right-0 bottom-0 text-indigo-500/10 pointer-events-none transform translate-x-10 translate-y-10"><i class="fas fa-chart-line text-9xl"></i></div>
-                        <div class="mb-6">
-                            <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"><i class="fas fa-vote-yea mr-1.5"></i>Live Exhibition Booth Poll Engine</span>
-                            <h3 class="text-lg font-black mt-2 tracking-tight">Who holds performance dominance at each stage? Cast your judgment:</h3>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                    <span class="text-xs font-bold text-slate-200">Stage 1: Job Specification & Need Modeling</span>
-                                    <div class="flex items-center space-x-2 text-[10px] font-bold">
-                                        <button onclick="castVote(1, 'ai')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition">Vote AI</button>
-                                        <button onclick="castVote(1, 'human')" class="bg-purple-600 hover:bg-purple-500 text-white px-2.5 py-1 rounded transition">Vote Human</button>
-                                    </div>
-                                </div>
-                                <div class="relative h-2 w-full bg-slate-800 rounded-full overflow-hidden flex">
-                                    <div id="stage-1-ai-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 25%"></div>
-                                    <div id="stage-1-human-bar" class="h-full bg-purple-500 transition-all duration-500" style="width: 75%"></div>
-                                </div>
-                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
-                                    <span id="stage-1-ai-lbl">AI Preference: 25%</span><span id="stage-1-human-lbl">Human Preference: 75%</span>
-                                </div>
+                    <section id="milestones-timeline" class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-6">
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wide pb-2 border-b border-slate-100">3.8 Project Execution Milestones</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
+                            <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/80">
+                                <span class="text-[9px] font-mono text-slate-400 block uppercase mb-1">Phase 1</span>
+                                <h5 class="font-bold text-slate-900">Proposal Formulation</h5>
+                                <p class="text-slate-500 text-[11px] mt-1">Conceptual mapping synthesis completed under course metrics.</p>
                             </div>
-
-                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                    <span class="text-xs font-bold text-slate-200">Stage 2: Sourcing & Pipeline Acquisition</span>
-                                    <div class="flex items-center space-x-2 text-[10px] font-bold">
-                                        <button onclick="castVote(2, 'ai')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition">Vote AI</button>
-                                        <button onclick="castVote(2, 'human')" class="bg-purple-600 hover:bg-purple-500 text-white px-2.5 py-1 rounded transition">Vote Human</button>
-                                    </div>
-                                </div>
-                                <div class="relative h-2 w-full bg-slate-800 rounded-full overflow-hidden flex">
-                                    <div id="stage-2-ai-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 70%"></div>
-                                    <div id="stage-2-human-bar" class="h-full bg-purple-500 transition-all duration-500" style="width: 30%"></div>
-                                </div>
-                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
-                                    <span id="stage-2-ai-lbl">AI Preference: 70%</span><span id="stage-2-human-lbl">Human Preference: 30%</span>
-                                </div>
+                            <div class="p-4 rounded-xl border border-indigo-100 bg-indigo-50/60">
+                                <span class="text-[9px] font-mono text-indigo-400 block uppercase mb-1">Phase 2</span>
+                                <h5 class="font-bold text-indigo-950">Exhibition Node</h5>
+                                <p class="text-indigo-900 text-[11px] mt-1">Live presentation showcase & expert panel critique matrix integration.</p>
                             </div>
-
-                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                    <span class="text-xs font-bold text-slate-200">Stage 3: Resume Screening & Parsing Triage</span>
-                                    <div class="flex items-center space-x-2 text-[10px] font-bold">
-                                        <button onclick="castVote(3, 'ai')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition">Vote AI</button>
-                                        <button onclick="castVote(3, 'human')" class="bg-purple-600 hover:bg-purple-500 text-white px-2.5 py-1 rounded transition">Vote Human</button>
-                                    </div>
-                                </div>
-                                <div class="relative h-2 w-full bg-slate-800 rounded-full overflow-hidden flex">
-                                    <div id="stage-3-ai-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 80%"></div>
-                                    <div id="stage-3-human-bar" class="h-full bg-purple-500 transition-all duration-500" style="width: 20%"></div>
-                                </div>
-                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
-                                    <span id="stage-3-ai-lbl">AI Preference: 80%</span><span id="stage-3-human-lbl">Human Preference: 20%</span>
-                                </div>
+                            <div class="p-4 rounded-xl border border-slate-100 bg-white opacity-60">
+                                <span class="text-[9px] font-mono text-slate-400 block uppercase mb-1">Phase 3</span>
+                                <h5 class="font-bold text-slate-800">Sampling Delivery</h5>
+                                <p class="text-slate-500 text-[11px] mt-1">Distribution of instruments across targeted HR practitioner bases.</p>
                             </div>
-
-                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                    <span class="text-xs font-bold text-slate-200">Stage 4: Specialized Capability Testing</span>
-                                    <div class="flex items-center space-x-2 text-[10px] font-bold">
-                                        <button onclick="castVote(4, 'ai')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition">Vote AI</button>
-                                        <button onclick="castVote(4, 'human')" class="bg-purple-600 hover:bg-purple-500 text-white px-2.5 py-1 rounded transition">Vote Human</button>
-                                    </div>
-                                </div>
-                                <div class="relative h-2 w-full bg-slate-800 rounded-full overflow-hidden flex">
-                                    <div id="stage-4-ai-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 65%"></div>
-                                    <div id="stage-4-human-bar" class="h-full bg-purple-500 transition-all duration-500" style="width: 35%"></div>
-                                </div>
-                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
-                                    <span id="stage-4-ai-lbl">AI Preference: 65%</span><span id="stage-4-human-lbl">Human Preference: 35%</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                    <span class="text-xs font-bold text-slate-200">Stage 5: Contextual Behavioral Interviewing</span>
-                                    <div class="flex items-center space-x-2 text-[10px] font-bold">
-                                        <button onclick="castVote(5, 'ai')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition">Vote AI</button>
-                                        <button onclick="castVote(5, 'human')" class="bg-purple-600 hover:bg-purple-500 text-white px-2.5 py-1 rounded transition">Vote Human</button>
-                                    </div>
-                                </div>
-                                <div class="relative h-2 w-full bg-slate-800 rounded-full overflow-hidden flex">
-                                    <div id="stage-5-ai-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 15%"></div>
-                                    <div id="stage-5-human-bar" class="h-full bg-purple-500 transition-all duration-500" style="width: 85%"></div>
-                                </div>
-                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
-                                    <span id="stage-5-ai-lbl">AI Preference: 15%</span><span id="stage-5-human-lbl">Human Preference: 85%</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                    <span class="text-xs font-bold text-slate-200">Stage 6: Cultural Induction & Worker Onboarding</span>
-                                    <div class="flex items-center space-x-2 text-[10px] font-bold">
-                                        <button onclick="castVote(6, 'ai')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition">Vote AI</button>
-                                        <button onclick="castVote(6, 'human')" class="bg-purple-600 hover:bg-purple-500 text-white px-2.5 py-1 rounded transition">Vote Human</button>
-                                    </div>
-                                </div>
-                                <div class="relative h-2 w-full bg-slate-800 rounded-full overflow-hidden flex">
-                                    <div id="stage-6-ai-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 20%"></div>
-                                    <div id="stage-6-human-bar" class="h-full bg-purple-500 transition-all duration-500" style="width: 80%"></div>
-                                </div>
-                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
-                                    <span id="stage-6-ai-lbl">AI Preference: 20%</span><span id="stage-6-human-lbl">Human Preference: 80%</span>
-                                </div>
+                            <div class="p-4 rounded-xl border border-slate-100 bg-white opacity-60">
+                                <span class="text-[9px] font-mono text-slate-400 block uppercase mb-1">Phase 4</span>
+                                <h5 class="font-bold text-slate-800">Bootstrapping Processing</h5>
+                                <p class="text-slate-500 text-[11px] mt-1">Significance mapping calculations executing inside SmartPLS run-engines.</p>
                             </div>
                         </div>
                     </section>
 
                     <section class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-6">
                         <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                            <h4 class="text-sm font-black text-slate-900 uppercase tracking-wide"><i class="fas fa-comment-medical text-indigo-900 mr-1.5"></i>Exhibition Peer-Review FeedDesk</h4>
-                            <span class="bg-emerald-50 border border-emerald-100 text-emerald-700 text-[9px] font-mono font-bold px-2 py-0.5 rounded">LOCAL BUFFER DATA STORAGE ACTIVE</span>
+                            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wide"><i class="fas fa-comment-medical text-indigo-900 mr-1.5"></i>Peer-Review Console Node</h4>
+                            <span class="bg-emerald-50 border border-emerald-100 text-emerald-700 text-[9px] font-mono font-bold px-2 py-0.5 rounded">Local Storage Enabled</span>
                         </div>
                         
-                        <form onsubmit="submitJudgeReview(event)" class="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                        <form onsubmit="submitJudgeReview(event)" class="space-y-4 bg-slate-50 p-5 rounded-xl border border-slate-100">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Evaluator / Visitor Name</label>
+                                    <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Evaluator / Visitor Identity</label>
                                     <input type="text" id="review-name" required placeholder="e.g. Sir Md Hidhir Mohamed" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-indigo-900 bg-white shadow-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Target Score (1 - 5 Stars)</label>
+                                    <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Appraisal Assignment Score</label>
                                     <select id="review-score" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-indigo-900 bg-white shadow-sm">
-                                        <option value="5">⭐⭐⭐⭐⭐ (5/5 Excellent)</option>
-                                        <option value="4">⭐⭐⭐⭐ (4/5 Very Good)</option>
+                                        <option value="5">⭐⭐⭐⭐⭐ (5/5 Outstanding)</option>
+                                        <option value="4">⭐⭐⭐⭐ (4/5 Proficient)</option>
                                         <option value="3">⭐⭐⭐ (3/5 Competent)</option>
                                     </select>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Critical Review Note / Commendation</label>
-                                <textarea id="review-body" rows="2" required placeholder="Type your appraisal remarks right here..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-indigo-900 bg-white shadow-sm"></textarea>
+                                <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Critical Appraisal Remarks</label>
+                                <textarea id="review-body" rows="2" required placeholder="Type operational review assessment notations here..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-indigo-900 bg-white shadow-sm"></textarea>
                             </div>
-                            <button type="submit" class="bg-indigo-900 hover:bg-indigo-950 text-white font-bold text-xs px-5 py-2 rounded-xl transition shadow-sm">
-                                Log Review to Console
+                            <button type="submit" class="bg-indigo-900 hover:bg-indigo-950 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-sm">
+                                Commit Evaluation Row
                             </button>
                         </form>
 
                         <div class="space-y-3" id="live-reviews-hook">
-                            <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/40 text-xs space-y-1">
-                                <div class="flex justify-between font-bold text-slate-900"><span>Internal Panel Evaluator</span><span class="text-amber-500">⭐⭐⭐⭐⭐</span></div>
-                                <p class="text-slate-500 italic">"The integration of the Human-AI Complementarity framework inside localized Malaysian corporate parameters shows high theoretical promise."</p>
                             </div>
-                        </div>
                     </section>
 
                 </div>
@@ -508,69 +498,70 @@
 
 
         <div id="view-poster" class="portal-view hidden space-y-8 animate-fade-in">
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 sm:p-10 border-4 border-slate-800 shadow-2xl relative max-w-5xl mx-auto">
+            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 sm:p-10 border-[6px] border-slate-800 shadow-2xl relative max-w-5xl mx-auto">
                 
                 <div class="text-center border-b border-slate-800 pb-6 relative">
                     <div class="absolute right-0 top-0 hidden lg:block bg-white p-2 rounded-xl border border-slate-800 shadow-md">
-                        <img class="dynamic-qr w-14 h-14" src="" alt="Dynamic URL">
-                        <span class="text-[8px] text-slate-500 block font-mono mt-1 text-center font-bold">SCAN LIVE</span>
+                        <img class="dynamic-qr w-12 h-12" src="" alt="Live QR">
+                        <span class="text-[7px] text-slate-500 block font-mono mt-1 font-bold text-center">SCAN PROJECT</span>
                     </div>
 
                     <span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest">UniKL Business School Academic Poster Session</span>
                     <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight mt-3 max-w-3xl mx-auto leading-tight">INVESTIGATING THE ROLE OF AI AND HUMAN ACROSS RECRUITMENT STAGES</h1>
-                    <p class="text-xs text-slate-400 mt-1.5 italic">An Empirical Framework Analysis in Geographic Malaysia</p>
+                    <p class="text-xs text-slate-400 mt-2 italic">An Empirical Framework Analysis in Geographic Malaysia</p>
                     
-                    <div class="mt-4 flex flex-wrap justify-center gap-3 text-[10px] font-mono text-slate-300">
-                        <span class="bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700/60">Group 3 Panel</span>
-                        <span class="bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700/60">Supervisor: Sir Md Hidhir</span>
-                        <span class="bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700/60">EIB20503 BRM</span>
+                    <div class="mt-4 flex flex-wrap justify-center gap-2.5 text-[10px] font-mono text-slate-300">
+                        <span class="bg-slate-800 px-2.5 py-1 rounded border border-slate-700/60">Group 3 Panel</span>
+                        <span class="bg-slate-800 px-2.5 py-1 rounded border border-slate-700/60">Supervisor: Sir Md Hidhir</span>
+                        <span class="bg-slate-800 px-2.5 py-1 rounded border border-slate-700/60">Course: EIB20503 BRM</span>
                     </div>
                 </div>
 
-                <p class="text-center text-[11px] text-slate-500 font-medium mt-6"><i class="fas fa-search-plus mr-1"></i> Exhibition Tip: Click any box component inside the poster matrix to launch the focused slider viewport.</p>
+                <p class="text-center text-[11px] text-slate-500 font-medium mt-4"><i class="fas fa-search-plus mr-1"></i> Interactive Poster Tool: Click any block node component below to spin up focused microscope slider layout views.</p>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
                     <div class="space-y-4">
-                        <div onclick="openPosterZoom('1.0 Background', 'Artificial intelligence is fundamentally re-engineering global corporate talent workflows. However, operational uncertainty persists concerning structural boundaries across sequencing milestones inside the emerging Malaysian labor paradigm.')" class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
+                        <div onclick="openPosterZoom('1.0 Theoretical Background', 'Artificial intelligence is fundamentally re-engineering global corporate talent workflows. However, operational uncertainty persists concerning structural boundaries across sequencing milestones inside the emerging Malaysian labor paradigm.')" class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
                             <h3 class="font-bold text-indigo-400 text-xs uppercase tracking-wider mb-2 border-b border-slate-800 pb-1 flex justify-between items-center"><span>1.0 Background</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-400"></i></h3>
                             <p class="text-[11px] text-slate-400 leading-relaxed text-justify line-clamp-4">Artificial intelligence is fundamentally re-engineering global corporate talent workflows. However, operational uncertainty persists concerning structural boundaries across sequencing milestones inside the emerging Malaysian labor paradigm.</p>
                         </div>
-                        <div onclick="openPosterZoom('1.2 Problem Gap Node', 'Enterprises are highly vulnerable to system design alignment mismatching. Companies over-automate soft emotional vetting phases (interviews) causing dropouts, while relying heavily on legacy administrative review configurations for parsing massive resume datasets.')" class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
-                            <h3 class="font-bold text-indigo-400 text-xs uppercase tracking-wider mb-2 border-b border-slate-800 pb-1 flex justify-between items-center"><span>1.2 Problem Node</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-400"></i></h3>
+                        <div onclick="openPosterZoom('1.2 Identified Problem Statement Gap', 'Enterprises are highly vulnerable to system design alignment mismatching. Companies over-automate soft emotional vetting phases (interviews) causing dropouts, while relying heavily on legacy administrative review configurations for parsing massive resume datasets.')" class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
+                            <h3 class="font-bold text-indigo-400 text-xs uppercase tracking-wider mb-2 border-b border-slate-800 pb-1 flex justify-between items-center"><span>1.2 Problem Gap</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-400"></i></h3>
                             <p class="text-[11px] text-slate-400 leading-relaxed text-justify line-clamp-4">Enterprises are highly vulnerable to system design alignment mismatching. Companies over-automate soft emotional vetting phases (interviews) causing dropouts, while relying heavily on legacy administrative review configurations for parsing massive resume datasets.</p>
                         </div>
                     </div>
 
                     <div class="space-y-4">
-                        <div onclick="openPosterZoom('2.4 Conceptual Architecture', 'Model evaluates IV1 (AI Automated Suitability) and IV2 (Human Judgment Necessity) through the explicit operational baseline context of 6 continuous workflow lifecycle segments.')" class="bg-indigo-950/20 p-4 rounded-2xl border border-indigo-900/40 hover:border-indigo-500 cursor-pointer transition group">
-                            <h3 class="font-bold text-indigo-300 text-xs uppercase tracking-wider mb-2 border-b border-indigo-900/60 flex justify-between items-center"><span>2.4 Model Framework</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-300"></i></h3>
+                        <div onclick="openPosterZoom('2.4 Model Framework Matrix', 'The structural blueprint evaluates IV1 (AI Automated Suitability) and IV2 (Human Judgment Necessity) indicators across six continuous operational workflow lifestyle segments to target DV intensity variance metrics.')" class="bg-indigo-950/20 p-4 rounded-xl border border-indigo-900/40 hover:border-indigo-500 cursor-pointer transition group">
+                            <h3 class="font-bold text-indigo-300 text-xs uppercase tracking-wider mb-2 border-b border-indigo-900/60 flex justify-between items-center"><span>2.4 Core Model Framework</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-300"></i></h3>
                             <div class="space-y-1 font-mono text-[9px] text-center my-2 text-slate-300">
-                                <div class="bg-slate-900 p-1 rounded border border-slate-800">IV Metrics Matrix (AI vs Human)</div>
-                                <div class="text-indigo-400">▼ Evaluated Across ▼</div>
+                                <div class="bg-slate-900 p-1 rounded border border-slate-800">Independent Variables (AI vs Human Loading)</div>
+                                <div class="text-indigo-400">▼ Evaluated Mapped Across ▼</div>
                                 <div class="bg-indigo-900/60 p-1 rounded font-sans font-bold text-white">6 Continuous Lifecycle Segments</div>
                             </div>
                         </div>
-                        <div onclick="openPosterZoom('Formulated Operational Hypotheses', 'Hypothesis metrics claim asymmetric capability dominance. Human involvement tracks superior across Job Analysis (H1), Evaluation Interviews (H5), and Cultural Induction Onboarding (H6). AI matches dominant footprints across Pipeline Sourcing (H2), Shortlist Screening (H3), and Automated Testing (H4).')" class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
-                            <h3 class="font-bold text-indigo-400 text-xs uppercase tracking-wider mb-2 border-b border-slate-800 pb-1 flex justify-between items-center"><span>Hypothesis Metric Rules</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-400"></i></h3>
-                            <div class="grid grid-cols-2 gap-1 text-[10px] text-slate-400 font-semibold">
+                        <div onclick="openPosterZoom('Structural Hypotheses Matrix Mapping', 'Hypothesis metrics claim asymmetric capability dominance. Human involvement tracks superior across Job Analysis (H1), Evaluation Interviews (H5), and Cultural Induction Onboarding (H6). AI matches dominant footprints across Pipeline Sourcing (H2), Shortlist Screening (H3), and Automated Testing (H4).')" class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
+                            <h3 class="font-bold text-indigo-400 text-xs uppercase tracking-wider mb-2 border-b border-slate-800 pb-1 flex justify-between items-center"><span>Formulated Hypotheses</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-400"></i></h3>
+                            <div class="grid grid-cols-2 gap-1 text-[10px] text-slate-400 font-semibold font-mono">
                                 <div>H1 Analysis: Human</div><div>H2 Sourcing: AI</div>
-                                <div>H3 Screening: AI</div><div>H4 Assessment: AI</div>
+                                <div>H3 Screening: AI</div><div>H4 Vetting: AI</div>
                                 <div>H5 Interview: Human</div><div>H6 Onboarding: Human</div>
                             </div>
                         </div>
                     </div>
 
                     <div class="space-y-4">
-                        <div onclick="openPosterZoom('3.0 Methodology Parameters', 'Quantitative structural investigation deployable via modern cross-sectional comparative architecture tracks. Targeted sampling floor gathers metrics from N=100+ internal HR corporate units inside active Malaysian clusters.')" class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
-                            <h3 class="font-bold text-indigo-400 text-xs uppercase tracking-wider mb-2 border-b border-slate-800 pb-1 flex justify-between items-center"><span>3.0 Methodology Suite</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-400"></i></h3>
-                            <ul class="space-y-1 text-[10px] text-slate-400">
-                                <li><strong>Sampling Model:</strong> Purposive Criterion</li>
-                                <li><strong>Target Floor:</strong> N = 100 HR Managers</li>
+                        <div onclick="openPosterZoom('3.0 Methodology Parameters Suite', 'Quantitative structural investigation deployable via modern cross-sectional comparative architecture tracks. Targeted sampling floor gathers metrics from N=100+ internal HR corporate units inside active Malaysian clusters.')" class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
+                            <h3 class="font-bold text-indigo-400 text-xs uppercase tracking-wider mb-2 border-b border-slate-800 pb-1 flex justify-between items-center"><span>3.0 Methodology Parameters</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-400"></i></h3>
+                            <ul class="space-y-1 text-[10px] text-slate-400 font-medium">
+                                <li><strong>Sampling Model:</strong> Purposive / Convenience</li>
+                                <li><strong>Target Base Size:</strong> N ≥ 100 HR Units</li>
+                                <li><strong>Design Strategy:</strong> Quantitative Cross-Sectional</li>
                             </ul>
                         </div>
-                        <div onclick="openPosterZoom('Planned Processing Engines', 'Planned analytical execution architecture leverages dual-engine environments. Data configurations run structural profiles through IBM SPSS for mean differences, while structural equation parsing completes validation via SmartPLS workflows.')" class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
+                        <div onclick="openPosterZoom('Target Planned Analytical Engines', 'Planned data execution architecture leverages dual-engine environments. Baseline data configurations run structural distribution profiles through IBM SPSS for mean variance differences, while structural equation path mapping runs calculations via SmartPLS.')" class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 hover:border-indigo-500 cursor-pointer transition group">
                             <h3 class="font-bold text-indigo-400 text-xs uppercase tracking-wider mb-2 border-b border-slate-800 pb-1 flex justify-between items-center"><span>Data Analysis Engine</span> <i class="fas fa-expand text-[10px] text-slate-600 group-hover:text-indigo-400"></i></h3>
-                            <p class="text-[11px] text-slate-400 leading-relaxed text-justify line-clamp-3">Planned analytical execution architecture leverages dual-engine environments. Data configurations run structural profiles through IBM SPSS for mean differences, while structural equation parsing completes validation via SmartPLS workflows.</p>
+                            <p class="text-[11px] text-slate-400 leading-relaxed text-justify line-clamp-3">Planned data execution architecture leverages dual-engine environments. Baseline data configurations run structural distribution profiles through IBM SPSS for mean variance differences, while structural equation path mapping runs calculations via SmartPLS.</p>
                         </div>
                     </div>
                 </div>
@@ -583,46 +574,46 @@
             <div class="max-w-md mx-auto bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xl relative">
                 
                 <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-6 text-center">
-                    <span class="text-[9px] font-bold tracking-widest bg-white/10 border border-white/5 px-3 py-1 rounded-full uppercase">Project Showcase Flyer</span>
+                    <span class="text-[9px] font-bold tracking-widest bg-white/10 border border-white/5 px-3 py-1 rounded-full uppercase">Project Promotional Deck</span>
                     <h2 class="text-lg font-black mt-3 leading-tight tracking-tight">Human-AI Complementarity Across Recruitment Stages</h2>
-                    <p class="text-xs text-indigo-300 mt-1 italic">Bridging Automated Speed and Cognitive Intuition</p>
+                    <p class="text-xs text-indigo-300 mt-1 italic">Balancing Computational Speed and Human Cognition</p>
                 </div>
                 
-                <div class="p-6 space-y-6 text-xs text-slate-600">
-                    <div>
-                        <h4 class="font-bold text-slate-900 text-sm mb-1">Theme & Focus Area</h4>
-                        <p class="leading-relaxed text-justify text-slate-500">Optimizing structural division of labor systems during talent selection matrices inside emerging Malaysian corporate networks.</p>
+                <div class="p-6 space-y-5 text-xs text-slate-600">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wide">Research Focus Area</h4>
+                        <p class="leading-relaxed text-justify text-slate-500">Optimizing structural allocation divisions inside enterprise human resource networks across geometric Malaysian corporate ecosystems.</p>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-2xl flex items-center justify-between gap-4">
-                        <div class="space-y-1">
-                            <h4 class="font-bold text-slate-900 text-xs">Exhibition Live Companion Link</h4>
-                            <p class="text-[10px] text-slate-400 leading-relaxed">Scan this dynamic code with your phone to clone the whole framework research deck instantly.</p>
+                    <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl flex items-center justify-between gap-4">
+                        <div class="space-y-0.5">
+                            <h4 class="font-bold text-slate-900 text-xs">Exhibition Repos Companion</h4>
+                            <p class="text-[10px] text-slate-400 leading-relaxed">Scan code to map this live dashboard clone straight to any cellular presentation monitor.</p>
                         </div>
-                        <div class="bg-white p-2 rounded-xl border border-slate-200 shrink-0 shadow-sm">
-                            <img class="dynamic-qr w-16 h-16" src="" alt="Dynamic QR">
+                        <div class="bg-white p-2 rounded-lg border border-slate-200 shrink-0 shadow-sm">
+                            <img class="dynamic-qr w-14 h-14" src="" alt="Live QR">
                         </div>
                     </div>
 
-                    <div>
-                        <h4 class="font-bold text-slate-900 text-sm mb-2">The 6 Lifecycle Stages Under Review</h4>
-                        <div class="grid grid-cols-2 gap-1.5 text-center text-[10px] font-bold text-slate-700">
-                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">1. Need Modeling</div>
-                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">2. Pipeline Sourcing</div>
-                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">3. CV Screening</div>
-                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">4. Technical Vetting</div>
-                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">5. Selection Interview</div>
-                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">6. Corporate Onboarding</div>
+                    <div class="space-y-1.5">
+                        <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wide">The Six Tracked Workflow Life-Cycles</h4>
+                        <div class="grid grid-cols-2 gap-1.5 text-center text-[9px] font-bold text-slate-700">
+                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100/70">1. Job Vetting Analysis</div>
+                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100/70">2. Pipeline Sourcing</div>
+                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100/70">3. CV Shortlist Parsing</div>
+                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100/70">4. Specialized Assessment</div>
+                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100/70">5. Selection Vetting Interview</div>
+                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100/70">6. Employee Induction Integration</div>
                         </div>
                     </div>
 
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-[11px]">
                         <div>
-                            <span class="text-[9px] text-slate-400 block font-bold uppercase">Academic Body</span>
+                            <span class="text-[8px] text-slate-400 block font-bold uppercase">Publishing Source</span>
                             <span class="text-slate-900 font-extrabold">UniKL Business School</span>
                         </div>
-                        <div class="bg-indigo-50 border border-indigo-100 text-indigo-900 font-mono font-bold px-3 py-1 rounded-lg">
-                            Cohort Group 3 Exhibit
+                        <div class="bg-indigo-50 border border-indigo-100 text-indigo-900 font-mono font-bold px-2.5 py-0.5 rounded-lg text-[10px]">
+                            Panel Cohort Group 3
                         </div>
                     </div>
                 </div>
@@ -633,43 +624,48 @@
 
 
     <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 font-medium mt-12">
-        <p>© 2026 Universiti Kuala Lumpur Business School. Managed under compliance protocol EIB20503 Business Research Methods.</p>
+        <p>© 2026 Universiti Kuala Lumpur Business School. Governed under curriculum framework compliance track EIB20503 Business Research Methods.</p>
     </footer>
 
 
     <div id="loginModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-all duration-300">
         <div class="bg-white w-full max-w-sm mx-4 rounded-3xl p-6 shadow-2xl relative border border-slate-100 transform scale-95 transition-all duration-300" id="modalCard">
-            <button onclick="closeAuthModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 transition"><i class="fas fa-times text-lg"></i></button>
+            
+            <button onclick="toggleAuthModal(false)" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 transition"><i class="fas fa-times text-base"></i></button>
 
-            <div id="authFormWrapper" class="block">
-                <div class="text-center mb-6">
-                    <div class="w-12 h-12 bg-indigo-50 text-indigo-900 rounded-2xl flex items-center justify-center mx-auto mb-2 text-lg border border-indigo-100/30 shadow-inner"><i class="fas fa-shield-alt"></i></div>
-                    <h3 class="text-base font-black text-slate-900 tracking-tight">Exhibition Evaluator Gateway</h3>
-                    <p class="text-xs text-slate-500 mt-1">Enter any email parameters to simulate directory approval.</p>
+            <div id="authFormWrapper" class="block space-y-4">
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-900 rounded-2xl flex items-center justify-center mx-auto mb-2 text-lg border border-indigo-100/30"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="text-base font-black text-slate-900 tracking-tight">Evaluator Gatekeeper Access</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Simulate directory credential validation tracking checks.</p>
                 </div>
-                <form onsubmit="executeAuthFlow(event)" class="space-y-4">
+                <form onsubmit="executeAuthFlow(event)" class="space-y-3.5">
                     <div>
-                        <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Access Key Email ID</label>
-                        <input type="email" required placeholder="evaluator@unikl.edu.my" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-indigo-900 bg-slate-50/50">
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Institutional Email Handle ID</label>
+                        <input type="email" id="auth-email" required placeholder="evaluator@unikl.edu.my" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-indigo-900 bg-slate-50/50">
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Security PIN / Password</label>
-                        <input type="password" required placeholder="••••••••" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-indigo-900 bg-slate-50/50">
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Administrative Security Token PIN</label>
+                        <input type="password" id="auth-password" required placeholder="••••••••" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-indigo-900 bg-slate-50/50">
                     </div>
-                    <button type="submit" class="w-full bg-indigo-900 hover:bg-indigo-950 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition shadow-md shadow-indigo-900/10 mt-2">Initialize Session Identification</button>
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-indigo-950 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition mt-2 shadow-sm">
+                        Initialize Security Diagnostics
+                    </button>
                 </form>
             </div>
 
             <div id="authLoadingWrapper" class="hidden text-center py-8 space-y-4">
                 <div class="w-8 h-8 border-4 border-indigo-900 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                <p id="loadingStageMessage" class="text-xs font-bold text-slate-900">Querying campus directory strings...</p>
+                <p id="loadingStageMessage" class="text-xs font-bold text-slate-900">Querying faculty database configurations...</p>
             </div>
 
             <div id="authSuccessWrapper" class="hidden text-center py-6 space-y-4">
                 <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-xl font-bold font-mono">✓</div>
-                <h4 class="text-base font-black text-slate-900 tracking-tight">Approved</h4>
-                <p class="text-xs text-slate-500 px-2">Exhibition token verified. Status set to persistent mode.</p>
-                <button onclick="closeAuthModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 rounded-xl uppercase tracking-wider transition">Access System Panel</button>
+                <h4 class="text-base font-black text-slate-900 tracking-tight">Verification Successful</h4>
+                <p class="text-xs text-slate-500 px-2 leading-relaxed">Exhibition authorization cleared. Platform configuration switched to verified board reviewer status.</p>
+                <button onclick="toggleAuthModal(false)" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 rounded-xl uppercase tracking-wider transition">
+                    Access Evaluation Panel
+                </button>
             </div>
         </div>
     </div>
@@ -677,14 +673,14 @@
 
     <div id="posterZoomModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-all duration-300">
         <div class="bg-slate-900 text-slate-100 w-full max-w-lg mx-4 rounded-3xl p-6 border border-slate-800 shadow-2xl relative transform scale-95 transition-all duration-300" id="posterCard">
-            <button onclick="closePosterZoom()" class="absolute right-4 top-4 text-slate-500 hover:text-slate-300 transition"><i class="fas fa-times text-lg"></i></button>
+            <button onclick="closePosterZoom()" class="absolute right-4 top-4 text-slate-500 hover:text-slate-300 transition"><i class="fas fa-times text-base"></i></button>
             <div class="space-y-3">
-                <span class="text-[9px] font-mono tracking-widest text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded border border-indigo-500/20 font-bold uppercase">Section Microscope Focus View</span>
-                <h3 id="zoomModalTitle" class="text-base font-black text-white tracking-tight border-b border-slate-800 pb-2">Poster Section Header</h3>
-                <p id="zoomModalBody" class="text-xs leading-relaxed text-slate-300 text-justify font-normal pt-2">Detailed framework data parameters go right over here.</p>
+                <span class="text-[9px] font-mono tracking-widest text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded border border-indigo-500/20 font-bold uppercase">Segment Focus Microscope View</span>
+                <h3 id="zoomModalTitle" class="text-sm font-black text-white tracking-tight border-b border-slate-800 pb-2">Poster Section Header</h3>
+                <p id="zoomModalBody" class="text-xs leading-relaxed text-slate-300 text-justify font-normal pt-2">Detailed scientific frameworks load over here.</p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-800/60 flex justify-end">
-                <button onclick="closePosterZoom()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition">Acknowledge Segment</button>
+                <button onclick="closePosterZoom()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition">Dismiss Focus Layer</button>
             </div>
         </div>
     </div>
@@ -692,20 +688,21 @@
 
     <script>
         window.onload = function() {
-            // Restore secure token flags from localStorage if present
+            // Check persistence session tokens within browser storage keys
             if (localStorage.getItem('exhibitionAuthApproved') === 'true') {
                 updateUIForApprovedSession();
             }
-            // Populate previous judge records if present
+            // Populate recorded feedback entries
             renderStoredJudgeReviews();
-            // Fire QR Code synchronization suite
+            // Sync live delivery network QR elements
             generateLiveQRCodes();
         };
 
-        // Navigation Tab Processor Core
+        // Navigation Tab View Matrix Toggle Machine
         function switchView(viewId) {
             document.querySelectorAll('.portal-view').forEach(v => v.classList.add('hidden'));
-            document.getElementById('view-' + viewId).classList.remove('hidden');
+            const activeTarget = document.getElementById('view-' + viewId);
+            if(activeTarget) activeTarget.classList.remove('hidden');
 
             document.querySelectorAll('.view-tab').forEach(t => {
                 t.classList.remove('active-tab');
@@ -713,19 +710,21 @@
             });
 
             const currentBtn = document.getElementById('btn-' + viewId);
-            if(currentBtn) currentBtn.classList.add('active-tab');
+            if(currentBtn) {
+                currentBtn.classList.remove('text-slate-500');
+                currentBtn.classList.add('active-tab');
+            }
 
+            // Sync structural attributes across lower viewport nodes
             document.querySelectorAll('.view-tab-mobile').forEach(mbTab => {
-                mbTab.classList.remove('text-indigo-900', 'bg-indigo-50', 'border', 'border-indigo-100', 'text-slate-600');
+                mbTab.className = "view-tab-mobile flex-1 text-center text-[11px] font-bold py-2 rounded-lg text-slate-600";
                 if(mbTab.innerText.toLowerCase().includes(viewId.substring(0,3))) {
-                    mbTab.classList.add('text-indigo-900', 'bg-indigo-50', 'border', 'border-indigo-100');
-                } else {
-                    mbTab.classList.add('text-slate-600');
+                    mbTab.className = "view-tab-mobile flex-1 text-center text-[11px] font-bold py-2 rounded-lg text-indigo-900 bg-indigo-50 border border-indigo-100";
                 }
             });
         }
 
-        // ADDITION #1: APA / HARVARD CITATION LOGIC SWITCH
+        // Manuscript Citation Mapping Values
         const citations = {
             apa: "Fitri, S. Z., Norzaini, M. I., Azhari, M. S., Heikal, M. R., & Ismail, M. H. (2026). *Investigating the Role of AI and Human Across Recruitment Stages: A Case Study in Malaysia*. Universiti Kuala Lumpur Business School.",
             harvard: "Fitri, S. Z., Norzaini, M. I., Azhari, M. S., Heikal, M. R. and Ismail, M. H., 2026. *Investigating the Role of AI and Human Across Recruitment Stages: A Case Study in Malaysia*. Kuala Lumpur: Universiti Kuala Lumpur Business School.",
@@ -736,30 +735,30 @@
             document.getElementById('citation-box-text').innerHTML = citations[styleKey];
             ['apa', 'harvard', 'chicago'].forEach(s => {
                 const btn = document.getElementById(`cite-${s}-btn`);
-                btn.className = (s === styleKey) ? "flex-1 bg-white text-slate-900 py-1 rounded shadow-sm" : "flex-1 text-slate-500 py-1 rounded";
+                if(btn) btn.className = (s === styleKey) ? "flex-1 bg-white text-slate-900 py-1 rounded shadow-sm" : "flex-1 text-slate-500 py-1 rounded";
             });
         }
 
         function copyCitationString() {
-            const range = document.createRange();
-            range.selectNode(document.getElementById('citation-box-text'));
+            const tempRange = document.createRange();
+            tempRange.selectNode(document.getElementById('citation-box-text'));
             window.getSelection().removeAllRanges();
-            window.getSelection().addRange(range);
+            window.getSelection().addRange(tempRange);
             document.execCommand('copy');
             window.getSelection().removeAllRanges();
-            alert("Official Manuscript Citation Copied to Clipboard Array!");
+            alert("Manuscript Citation Text String Copied Successfully!");
         }
 
-        // ADDITION #2: SMARTPLS SIMULATOR SWITCH
-        function selectModelNode(nodeId, defaultWeightValue) {
-            document.getElementById('node-iv1').className = "bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:bg-slate-900/80 transition shadow-md group";
-            document.getElementById('node-iv2').className = "bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:bg-slate-900/80 transition shadow-md group";
+        // Mock SmartPLS Visual Model Node Selector
+        function selectModelNode(nodeId) {
+            document.getElementById('node-iv1').className = "bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:bg-slate-900/80 transition";
+            document.getElementById('node-iv2').className = "bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:bg-slate-900/80 transition";
             
-            const activeColorClass = (nodeId === 'iv1') ? 'border-indigo-500/80' : 'border-purple-500/80';
-            document.getElementById('node-' + nodeId).className = `bg-slate-950 p-4 rounded-xl border ${activeColorClass} cursor-pointer hover:bg-slate-900/80 transition shadow-md group`;
+            const activeColorClass = (nodeId === 'iv1') ? 'border-indigo-500/80 shadow-lg' : 'border-purple-500/80 shadow-lg';
+            document.getElementById('node-' + nodeId).className = `bg-slate-950 p-4 rounded-xl border ${activeColorClass} cursor-pointer hover:bg-slate-900/80 transition`;
         }
 
-        // ADDITION #4: LOCAL STORAGE FEEDBACK LOGIC CONSOLE
+        // Appraisal Form Local Commit Handling Engine
         function submitJudgeReview(e) {
             e.preventDefault();
             const name = document.getElementById('review-name').value;
@@ -767,10 +766,10 @@
             const body = document.getElementById('review-body').value;
 
             const stars = "⭐".repeat(score);
-            const reviewObject = { name, stars, body };
+            const entryObject = { name, stars, body };
 
             let existingReviews = JSON.parse(localStorage.getItem('boothReviews')) || [];
-            existingReviews.push(reviewObject);
+            existingReviews.push(entryObject);
             localStorage.setItem('boothReviews', JSON.stringify(existingReviews));
 
             renderStoredJudgeReviews();
@@ -780,110 +779,114 @@
         }
 
         function renderStoredJudgeReviews() {
-            const hook = document.getElementById('live-reviews-hook');
+            const targetHook = document.getElementById('live-reviews-hook');
+            if(!targetHook) return;
+
             let existingReviews = JSON.parse(localStorage.getItem('boothReviews')) || [];
             
-            let htmlBuffer = `
+            let staticHtmlBuffer = `
                 <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/40 text-xs space-y-1">
-                    <div class="flex justify-between font-bold text-slate-900"><span>Sir Md Hidhir Bin Mohamed (Supervisor)</span><span class="text-amber-500">⭐⭐⭐⭐⭐</span></div>
-                    <p class="text-slate-500 italic">"Excellent preparation protocols for the upcoming SPSS screening phase. Structure is highly coherent."</p>
+                    <div class="flex justify-between font-bold text-slate-900"><span>Sir Md Hidhir Bin Mohamed (Panel Supervisor)</span><span class="text-amber-500">⭐⭐⭐⭐⭐</span></div>
+                    <p class="text-slate-500 italic">"Excellent preparation protocols and methodology framing tracking elements ahead of the upcoming survey instrumentation run."</p>
                 </div>
             `;
 
             existingReviews.forEach(r => {
-                htmlBuffer += `
+                staticHtmlBuffer += `
                     <div class="p-4 rounded-xl border border-indigo-100 bg-indigo-50/20 text-xs space-y-1 animate-fade-in">
-                        <div class="flex justify-between font-bold text-slate-900"><span>${escapeHtml(r.name)}</span><span class="text-amber-500">${r.stars}</span></div>
-                        <p class="text-slate-600 italic">"${escapeHtml(r.body)}"</p>
+                        <div class="flex justify-between font-bold text-slate-900"><span>${sanitizeString(r.name)}</span><span class="text-amber-500">${r.stars}</span></div>
+                        <p class="text-slate-600 italic">"${sanitizeString(r.body)}"</p>
                     </div>
                 `;
             });
-            hook.innerHTML = htmlBuffer;
+            targetHook.innerHTML = staticHtmlBuffer;
         }
 
-        function escapeHtml(str) {
+        function sanitizeString(str) {
             return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
         }
 
-        // Live QR Code Delivery Infrastructure
+        // Live Dynamic QR Core Execution Framework
         function generateLiveQRCodes() {
-            const liveUrlLink = window.location.href;
-            document.querySelectorAll('.dynamic-qr').forEach(imgNode => {
-                imgNode.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(liveUrlLink)}&color=0f172a`;
+            const currentWindowLocation = window.location.href;
+            document.querySelectorAll('.dynamic-qr').forEach(imgElement => {
+                imgElement.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentWindowLocation)}&color=0f172a`;
             });
         }
 
-        // Dynamic Audience Poll Vector Management
-        const scoresMatrix = {
-            1: { ai: 25, human: 75 }, 2: { ai: 70, human: 30 }, 3: { ai: 80, human: 20 },
-            4: { ai: 65, human: 35 }, 5: { ai: 15, human: 85 }, 6: { ai: 20, human: 80 }
-        };
-
-        function castVote(stageIndex, typeStr) {
-            if(typeStr === 'ai') {
-                scoresMatrix[stageIndex].ai = Math.min(100, scoresMatrix[stageIndex].ai + 5);
-                scoresMatrix[stageIndex].human = Math.max(0, scoresMatrix[stageIndex].human - 5);
-            } else {
-                scoresMatrix[stageIndex].human = Math.min(100, scoresMatrix[stageIndex].human + 5);
-                scoresMatrix[stageIndex].ai = Math.max(0, scoresMatrix[stageIndex].ai - 5);
-            }
-            document.getElementById(`stage-${stageIndex}-ai-bar`).style.width = scoresMatrix[stageIndex].ai + "%";
-            document.getElementById(`stage-${stageIndex}-human-bar`).style.width = scoresMatrix[stageIndex].human + "%";
-            document.getElementById(`stage-${stageIndex}-ai-lbl`).innerText = `AI Preference: ${scoresMatrix[stageIndex].ai}%`;
-            document.getElementById(`stage-${stageIndex}-human-lbl`).innerText = `Human Preference: ${scoresMatrix[stageIndex].human}%`;
-        }
-
-        // Microscope Lightbox Controllers
+        // Microscope Presentation Poster Lightbox Controls
         function openPosterZoom(title, body) {
             document.getElementById('zoomModalTitle').innerText = title;
             document.getElementById('zoomModalBody').innerText = body;
-            const modal = document.getElementById('posterZoomModal');
-            modal.classList.remove('hidden');
-            setTimeout(() => { modal.classList.remove('opacity-0'); document.getElementById('posterCard').classList.remove('scale-95'); }, 10);
+            const containerModal = document.getElementById('posterZoomModal');
+            containerModal.classList.remove('hidden');
+            setTimeout(() => { 
+                containerModal.classList.remove('opacity-0'); 
+                document.getElementById('posterCard').classList.remove('scale-95'); 
+            }, 10);
         }
 
         function closePosterZoom() {
-            const modal = document.getElementById('posterZoomModal');
-            modal.classList.add('opacity-0');
+            const containerModal = document.getElementById('posterZoomModal');
+            containerModal.classList.add('opacity-0');
             document.getElementById('posterCard').classList.add('scale-95');
-            setTimeout(() => modal.classList.add('hidden'), 300);
+            setTimeout(() => containerModal.classList.add('hidden'), 300);
         }
 
-        // Authentication State Engine
-        function openAuthModal() {
-            const m = document.getElementById('loginModal');
-            m.classList.remove('hidden');
-            setTimeout(() => { m.classList.remove('opacity-0'); document.getElementById('modalCard').classList.remove('scale-95'); }, 10);
+        // FIXED AUTHENTICATION ENGINE RIG
+        function toggleAuthModal(shouldOpen) {
+            const modalElement = document.getElementById('loginModal');
+            const cardElement = document.getElementById('modalCard');
+            
+            if (shouldOpen) {
+                // Clear state structures back to clean defaults before triggering appearance
+                document.getElementById('authFormWrapper').classList.replace('hidden', 'block');
+                document.getElementById('authLoadingWrapper').classList.replace('block', 'hidden');
+                document.getElementById('authSuccessWrapper').classList.replace('block', 'hidden');
+                document.getElementById('auth-email').value = "";
+                document.getElementById('auth-password').value = "";
+
+                modalElement.classList.remove('hidden');
+                setTimeout(() => {
+                    modalElement.classList.remove('opacity-0');
+                    cardElement.classList.remove('scale-95');
+                }, 10);
+            } else {
+                modalElement.classList.add('opacity-0');
+                cardElement.classList.add('scale-95');
+                setTimeout(() => modalElement.classList.add('hidden'), 300);
+            }
         }
 
-        function closeAuthModal() {
-            const m = document.getElementById('loginModal');
-            m.classList.add('opacity-0');
-            document.getElementById('modalCard').classList.add('scale-95');
-            setTimeout(() => m.classList.add('hidden'), 300);
-        }
-
-        function executeAuthFlow(e) {
-            e.preventDefault();
+        function executeAuthFlow(event) {
+            event.preventDefault();
+            
+            // Switch views to run execution load cycles
             document.getElementById('authFormWrapper').classList.replace('block', 'hidden');
             document.getElementById('authLoadingWrapper').classList.replace('hidden', 'block');
             
-            setTimeout(() => { document.getElementById('loadingStageMessage').innerText = "Validating supervisor credentials with campus directory structural flags..."; }, 900);
+            setTimeout(() => { 
+                document.getElementById('loadingStageMessage').innerText = "Comparing security PIN keys with campus structural identity tables..."; 
+            }, 800);
+            
             setTimeout(() => {
                 document.getElementById('authLoadingWrapper').classList.replace('block', 'hidden');
                 document.getElementById('authSuccessWrapper').classList.replace('hidden', 'block');
                 localStorage.setItem('exhibitionAuthApproved', 'true');
                 updateUIForApprovedSession();
-            }, 1800);
+            }, 1700);
         }
 
         function updateUIForApprovedSession() {
-            document.getElementById('auth-zone').innerHTML = `
-                <div class="inline-flex items-center space-x-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Approved Board Evaluator</span>
-                </div>
-            `;
+            const anchorContainer = document.getElementById('auth-zone');
+            if(anchorContainer) {
+                anchorContainer.innerHTML = `
+                    <div class="inline-flex items-center space-x-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm animate-fade-in">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Verified Panel Evaluator</span>
+                    </div>
+                `;
+            }
         }
     </script>
 </body>
